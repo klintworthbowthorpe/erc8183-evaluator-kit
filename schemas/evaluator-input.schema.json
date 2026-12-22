@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://klintworthbowthorpe.xyz/schemas/erc8183-evaluator-input.schema.json",
+  "title": "ERC-8183 Deterministic Evaluator Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jobId", "chainId", "escrowContract", "client", "provider", "evaluator", "expiredAt", "nowEpoch", "budgetAtomic", "tokenDecimals", "expectedDeliverableHash", "submittedDeliverableHash", "spec", "deliverable"],
+  "properties": {
+    "jobId": { "type": "string", "pattern": "^[0-9]+$" },
+    "chainId": { "type": "integer", "minimum": 1 },
+    "escrowContract": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "client": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "provider": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "evaluator": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "hook": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "expiredAt": { "type": "integer", "minimum": 1 },
+    "nowEpoch": { "type": "integer", "minimum": 1 },
+    "budgetAtomic": { "type": "string", "pattern": "^[0-9]+$" },
+    "tokenDecimals": { "type": "integer", "minimum": 0, "maximum": 18 },
+    "expectedDeliverableHash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "submittedDeliverableHash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredFields", "maxPayloadBytes", "rejectPromptInjection"],
+      "properties": {
+        "requiredFields": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "maxPayloadBytes": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "rejectPromptInjection": { "type": "boolean" },
+        "allowedUriPrefixes": { "type": "array", "items": { "type": "string" } },
+        "minNumericField": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "min"],
+          "properties": {
+            "field": { "type": "string" },
+            "min": { "type": "number" }
+          }
+        }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "required": ["contentType", "uri", "body"],
+      "properties": {
+        "contentType": { "type": "string" },
+        "uri": { "type": "string" },
+        "body": { "type": "object" }
+      }
+    }
+  }
+}

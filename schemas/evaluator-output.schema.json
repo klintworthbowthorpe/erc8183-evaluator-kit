@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://klintworthbowthorpe.xyz/schemas/erc8183-evaluator-output.schema.json",
+  "title": "ERC-8183 Deterministic Evaluator Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jobId", "decision", "erc8183Action", "reasonCode", "reasonHash", "checks", "flags", "deterministicVersion"],
+  "properties": {
+    "jobId": { "type": "string", "pattern": "^[0-9]+$" },
+    "decision": { "type": "string", "enum": ["COMPLETE", "REJECT"] },
+    "erc8183Action": { "type": "string", "enum": ["complete(uint256,bytes32)", "reject(uint256,bytes32)"] },
+    "reasonCode": { "type": "string", "minLength": 1 },
+    "reasonHash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "deterministicVersion": { "type": "string" },
+    "flags": { "type": "array", "items": { "type": "string" } },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "passed", "detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  }
+}
