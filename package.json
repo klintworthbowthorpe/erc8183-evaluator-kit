@@ -1,0 +1,14 @@
+{
+  "name": "erc8183-evaluator-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency deterministic evaluator schemas, prompt-injection red-team fixtures, and validation runner for ERC-8183 Agentic Commerce escrow integrations.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}
